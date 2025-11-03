@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BAITIA Master's Program — NCNU</title>
+
+  <!-- Google Font (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Reset & base ====== */
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0066cc; /* Professional Blue */
+      --accent-2:#004c99; /* Deeper Blue for gradient */
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      --shadow-sm: 0 6px 18px rgba(20,30,50,0.06);
+      --shadow-md: 0 12px 30px rgba(20,30,50,0.08);
+      --max-width:1200px;
+      color-scheme: light;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f6f8fb 0%, #eef3fb 100%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    /* ====== Header ====== */
+    header {
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+      border-bottom: 1px solid rgba(15,23,36,0.04);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo {
+      /* Custom logo styling for BAITIA */
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background: linear-gradient(135deg,#0056b3,#0099ff); /* Stronger BAITIA colors */
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:800;
+      box-shadow: 0 6px 20px rgba(0,102,204,0.18);
+      flex-shrink:0;
+    }
+
+    .brand h1{
+      font-size:16px;
+      margin:0;
+      line-height:1;
+    }
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav ul{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    nav a.menu-link {
+      padding:8px 10px;
+      border-radius:8px;
+      color: #0f1724;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a.menu-link:hover,
+    nav a.menu-link:focus{
+      background:rgba(0,102,204,0.06);
+      outline:none;
+    }
+
+    .header-actions{
+      display:flex;gap:10px;align-items:center;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      background:var(--accent);
+      color:white;
+      transition:transform .14s ease;
+      box-shadow: 0 8px 20px rgba(3,102,214,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(6,78,139,0.06);
+      font-weight:600;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    /* Mobile menu toggle */
+    .menu-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      padding:8px;
+      border-radius:8px;
+    }
+
+    /* ====== Hero ====== */
+    .hero{
+      padding:36px 0 28px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.92));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow-md);
+      border:1px solid rgba(12,18,36,0.04);
+    }
+
+    .hero h2{
+      margin:0 0 8px 0;
+      font-size:28px;
+      line-height:1.06;
+      font-weight:800;
+    }
+    .hero p.lead{margin:0 0 16px 0;color:var(--muted);font-size:17px;}
+
+    .search {
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+    }
+    .search input{
+      flex:1;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(12,18,36,0.06);
+      font-size:14px;
+    }
+    .search button{
+      min-width:50px;padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;
+      font-weight:700;
+    }
+
+    /* Right column widgets */
+    .widgets{display:flex;flex-direction:column;gap:14px}
+
+    .stats{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+    }
+    .stat{
+      flex:1;
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      padding:12px;border-radius:10px;text-align:center;border:1px solid rgba(12,18,36,0.04);
+      transition: all 0.2s ease;
+    }
+    .stat:hover{
+        box-shadow: 0 6px 15px rgba(0,102,204,0.08);
+        transform: translateY(-2px);
+    }
+    .stat h3{margin:0;font-size:18px; color:var(--accent)}
+    .stat p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* ====== Main content ====== */
+    main{padding:26px 0 90px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+    }
+
+    /* News feed */
+    .news{
+      display:flex;flex-direction:column;gap:14px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:16px;border-radius:12px;border:1px solid rgba(12,18,36,0.04);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .news-list{display:grid;gap:12px}
+    .news-item{
+      display:flex;gap:12px;align-items:flex-start;
+      transition: background 0.2s ease;
+      cursor:pointer;
+    }
+    .news-item:hover{
+        background: #fcfdfe;
+    }
+    .news-item .thumb{
+      /* Custom thumb colors for News/Research/Admissions */
+      width:120px;height:72px;border-radius:8px;background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      flex-shrink:0;color:white;padding:8px;display:grid;place-items:end;font-weight:700;
+      font-size:12px;text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .news-item h4{margin:0;font-size:16px;line-height:1.2;}
+    .meta{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Events / sidebar */
+    .sidebar{
+      display:flex;flex-direction:column;gap:12px;
+    }
+
+    .event{
+      display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;
+      border:1px solid rgba(12,18,36,0.04);
+      background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+    }
+    .event .date{
+      min-width:64px;text-align:center;padding:8px;border-radius:8px;background:linear-gradient(180deg,#fff,#f6f8ff);
+      font-weight:700;
+    }
+    .event h5{margin:0;font-size:15px}
+    .event p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* Quick links */
+    .links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .link{
+      padding:10px;border-radius:10px;text-align:center;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(12,18,36,0.04);
+      transition: all 0.2s ease;
+      font-weight:600;
+    }
+    .link:hover{
+        background:#f6f8fb;
+        box-shadow: var(--shadow-sm);
+    }
+    .link svg{width:28px;height:28px;margin-bottom:6px;color:var(--accent)}
+
+    /* Footer */
+    footer{
+      margin-top:36px;padding:30px 0;background:transparent;border-top:1px dashed rgba(12,18,36,0.03);
+    }
+    .footer-grid{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .footer-brand p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+    .footer-links{display:flex;gap:18px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* ====== Utilities & responsiveness ====== */
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+    @media (max-width:1100px){
+      .hero{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .widgets{flex-direction:row;gap:12px}
+      nav ul{display:none}
+      .menu-toggle{display:inline-flex}
+      .sidebar{order:2}
+    }
+
+    @media (max-width:640px){
+      .container{padding:0 14px}
+      .brand h1{font-size:14px}
+      .hero-card{padding:20px}
+      .hero h2{font-size:22px}
+      .news-item .thumb{width:96px;height:64px}
+      .links{grid-template-columns:repeat(2,1fr)}
+      .widgets{flex-direction:column} /* Stack widgets on mobile */
+    }
+
+    /* small animations */
+    .fade-in{
+      animation:fadeIn .7s cubic-bezier(.2,.9,.3,1) both;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(6px)}
+      to {opacity:1; transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <!-- Logo updated to BA for BAITIA -->
+        <div class="logo" aria-hidden="true">BA</div>
+        <div>
+          <!-- Department and College Name -->
+          <h1>BAITIA Master's Program</h1>
+          <p class="muted">College of Management, NCNU</p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" id="menuToggle" title="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0f1724" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul id="primary-menu">
+          <li><a class="menu-link" href="#home">Home</a></li>
+          <li><a class="menu-link" href="#curriculum">Curriculum</a></li>
+          <li><a class="menu-link" href="#faculty">Faculty</a></li>
+          <li><a class="menu-link" href="#admissions">Admissions</a></li>
+          <li><a class="menu-link" href="#research">Research</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language button kept -->
+        <button class="btn secondary" id="langBtn" title="Change language">中文</button>
+        <!-- Apply button prioritized -->
+        <button class="btn" id="applyBtn">Apply Now</button>
+      </div>
+    </div>
+
+    <!-- mobile menu (simple) -->
+    <div id="mobileMenu" style="display:none; padding:10px 20px; border-top:1px solid rgba(12,18,36,0.03); background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.9));">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="menu-link" href="#home">Home</a>
+        <a class="menu-link" href="#curriculum">Curriculum</a>
+        <a class="menu-link" href="#faculty">Faculty</a>
+        <a class="menu-link" href="#admissions">Admissions</a>
+        <a class="menu-link" href="#research">Research</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO SECTION: Focused on Master's Program Value -->
+    <section class="hero" id="home">
+      <div class="hero-card fade-in" role="region" aria-labelledby="hero-title">
+        <h2 id="hero-title">Master the Future: Business, Tech & AI Analytics</h2>
+        <p class="lead">Elevate your career with our Master's program, combining cutting-edge **Information Technology**, **Intelligence Analytics**, and strategic **Business Management**.</p>
+
+        <div class="search" role="search" aria-label="Site search">
+          <input id="searchInput" placeholder="Search curriculum, faculty research, deadlines..." aria-label="Search site" />
+          <button id="searchBtn" aria-label="Search">Go</button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <div style="flex:1">
+            <h4 style="margin:0 0 6px 0">Key Dates</h4>
+            <div style="background:linear-gradient(90deg,#e0f2fe,#fff);padding:10px;border-radius:8px;border:1px solid rgba(12,18,36,0.04);font-size:14px;">
+              <strong>Application Deadline —</strong> Final submission due <time datetime="2025-11-30">Nov 30, 2025</time>. Don't miss out!
+            </div>
+          </div>
+
+          <div style="width:160px">
+            <h4 style="margin:0 0 6px 0">Program Strength</h4>
+            <div class="stats">
+              <!-- Stat 1: Core Focus Areas -->
+              <div class="stat">
+                <h3>3</h3>
+                <p>Core Streams</p>
+              </div>
+              <!-- Stat 2: High Job Placement -->
+              <div class="stat">
+                <h3 style="color:#10b981">95%</h3>
+                <p>Job Placement</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="widgets fade-in" aria-label="Quick actions and notifications">
+        <div class="card" style="padding:14px;">
+          <h4 style="margin:0 0 8px 0">Master's Focus</h4>
+          <p class="small muted">Specializations include **Data Mining**, **FinTech**, and **Supply Chain Intelligence**.</p>
+        </div>
+
+        <div class="card" style="padding:10px;">
+          <h4 style="margin:0 0 8px 0">Explore</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn secondary" style="padding:8px 10px" id="facultyBtn">Our Faculty</button>
+            <button class="btn secondary" style="padding:8px 10px" id="curriculumBtn">Curriculum</button>
+            <button class="btn secondary" style="padding:8px 10px" id="applyProcessBtn">Apply Process</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MAIN GRID -->
+    <div class="grid">
+      <!-- LEFT: News (Updates, research highlights and announcements) -->
+      <section class="news" id="research" aria-labelledby="newsTitle">
+        <div class="card">
+          <h3 id="newsTitle">Research Highlights & News</h3>
+          <p class="small muted">Updates, student success, and faculty publications.</p>
+        </div>
+
+        <div class="news-list">
+          <!-- News item 1: AI Research Focus -->
+          <article class="card news-item fade-in" tabindex="0" aria-labelledby="n1">
+            <div class="thumb" aria-hidden="true">AI R&D</div>
+            <div>
+              <h4 id="n1">Prof. Lin's Paper on Explainable AI for Financial Modeling Accepted</h4>
+              <p class="meta">Research • <time datetime="2025-10-24">Oct 24, 2025</time></p>
+              <p class="small muted" style="margin-top:8px">Latest work in XAI published in the Journal of Business Analytics. A core area of BAITIA research.</p>
+            </div>
+          </article>
+
+          <!-- News item 2: Student Success -->
+          <article class="card news-item fade-in" tabindex="0" aria-labelledby="n2">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg,#f97316,#fb7185)">Awards</div>
+            <div>
+              <h4 id="n2">BAITIA Graduate Student Team Wins National Data Science Award</h4>
+              <p class="meta">Student Success • <time datetime="2025-09-30">Sep 30, 2025</time></p>
+              <p class="small muted" style="margin-top:8px">Their project focused on predictive modeling for e-commerce logistics, showcasing real-world analytical skills.</p>
+            </div>
+          </article>
+
+          <!-- News item 3: Admissions/Events -->
+          <article class="card news-item fade-in" tabindex="0" aria-labelledby="n3">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg,#06b6d4,#06b6d4cc)">Admissions</div>
+            <div>
+              <h4 id="n3">Master's Program Information Session: Register Now!</h4>
+              <p class="meta">Events • <time datetime="2025-11-01">Nov 1, 2025</time></p>
+              <p class="small muted" style="margin-top:8px">Join us online to discuss admission requirements, curriculum details, and career paths with the faculty.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- News pagination / CTA -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <div class="small muted">Showing 1–3 of 36</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn secondary" id="loadMoreBtn">View all research</button>
+            <button class="btn" id="subscribeBtn">Subscribe to Alerts</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Sidebar (Events, Faculty, Contact) -->
+      <aside class="sidebar" aria-labelledby="eventsTitle">
+        <div class="card">
+          <h3 id="eventsTitle">Upcoming Events</h3>
+          <p class="small muted" style="margin:0 0 10px 0">Important dates for students and applicants.</p>
+        </div>
+
+        <div class="card">
+          <!-- Event 1: Thesis Defense (Crucial for Master's Programs) -->
+          <div class="event">
+            <div class="date" style="background:linear-gradient(180deg,#fff,#fff4e0);">
+              <div style="font-size:18px">15</div>
+              <div style="font-size:12px;color:var(--muted)">Nov</div>
+            </div>
+            <div>
+              <h5>Thesis Defense Schedule Published</h5>
+              <p class="small muted">Review the Fall semester defense schedule.</p>
+            </div>
+          </div>
+
+          <!-- Event 2: Industry Speaker Series -->
+          <div class="event" style="margin-top:8px">
+            <div class="date">
+              <div style="font-size:18px">05</div>
+              <div style="font-size:12px;color:var(--muted)">Dec</div>
+            </div>
+            <div>
+              <h5>Industry Speaker: FinTech Trends 2026</h5>
+              <p class="small muted">Guest lecture on blockchain and market analytics.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="curriculum">
+          <h4 style="margin:0 0 10px 0">Program Links</h4>
+          <div class="links" role="list">
+            <!-- Icon 1: Curriculum / Course Catalog -->
+            <a class="link" role="listitem" href="#curriculum">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="font-size:13px;margin-top:6px;">Course Map</div>
+            </a>
+            <!-- Icon 2: Faculty/Staff -->
+            <a class="link" role="listitem" href="#faculty">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM3 21a9 9 0 0118 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="font-size:13px;margin-top:6px;">Faculty</div>
+            </a>
+            <!-- Icon 3: Admissions Checklist -->
+            <a class="link" role="listitem" href="#admissions">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4m5 1h-3a4 4 0 01-4-4V7a4 4 0 014-4h3a2 2 0 012 2v14a2 2 0 01-2 2z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="font-size:13px;margin-top:6px;">Checklist</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" id="contact">
+          <h4 style="margin:0 0 10px 0">Get in Touch</h4>
+          <p class="small muted" style="margin:0 0 8px 0">College of Management Building, NCNU — <a href="tel:+886492910960">+886-49-2910960</a></p>
+          <p class="small muted" style="margin:0">Email: <a href="mailto:baitia@ncnu.edu.tw">baitia@ncnu.edu.tw</a></p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- About / Footer CTAs -->
+    <section id="about" style="margin-top:28px;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:linear-gradient(90deg,#e0f7fa,#fff);">
+        <div>
+          <h3 style="margin:0 0 6px 0; color:var(--accent-2)">Ready to specialize?</h3>
+          <p class="small muted" style="margin:0">Our Master's program equips you with the interdisciplinary skills required for high-growth careers in IT, Analytics, and Business Strategy.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a class="btn secondary" href="#contact">Request info</a>
+          <a class="btn" href="#applyBtn">Start Application</a>
+        </div>
+      </div>
+    </section>
+
+    <footer role="contentinfo" aria-labelledby="footTitle" style="margin-top:22px;">
+      <div class="footer-grid container" style="align-items:center;">
+        <div class="footer-brand">
+          <div class="brand" style="gap:10px">
+            <div class="logo" aria-hidden="true" style="width:44px;height:44px;font-size:15px">BA</div>
+            <div>
+              <h4 style="margin:0">BAITIA</h4>
+              <p class="small muted">College of Management, NCNU</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links small muted">
+          <a href="https://baitia.ncnu.edu.tw/contact" target="_blank">Contact</a>
+          <a href="https://www.ncnu.edu.tw/" target="_blank">NCNU Main</a>
+          <a href="https://baitia.ncnu.edu.tw/sitemap" target="_blank">Sitemap</a>
+        </div>
+        <div class="small muted">© <span id="year"></span> BAITIA NCNU • All rights reserved</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ====== Small JS utilities and interactions ======
+    (function(){
+      // dynamic year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.style.display = expanded ? 'none' : 'block';
+      });
+
+      // basic search that highlights results in list
+      const searchBtn = document.getElementById('searchBtn');
+      const searchInput = document.getElementById('searchInput');
+      const newsItems = Array.from(document.querySelectorAll('.news-item'));
+
+      function doSearch(q){
+        q = (q||'').trim().toLowerCase();
+        newsItems.forEach(item=>{
+          // Reset styles
+          item.style.display = '';
+          item.classList.remove('highlight');
+          item.style.border = '1px solid rgba(12,18,36,0.04)';
+          item.style.boxShadow = 'var(--shadow-sm)';
+
+          const title = item.querySelector('h4')?.textContent.toLowerCase() || '';
+          const excerpt = item.querySelector('.small')?.textContent.toLowerCase() || '';
+
+          if(!q){ return; }
+
+          if(title.includes(q) || excerpt.includes(q)){
+            item.style.display = '';
+            item.classList.add('highlight');
+            // Enhanced highlight style for active search results
+            item.style.border = '1px solid rgba(0,102,204,0.12)';
+            item.style.boxShadow = '0 10px 30px rgba(0,102,204,0.08)';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      }
+
+      searchBtn.addEventListener('click', ()=> doSearch(searchInput.value));
+      searchInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') doSearch(searchInput.value) });
+
+      // load more (fake): clones existing news items to illustrate pagination
+      document.getElementById('loadMoreBtn').addEventListener('click', (e)=>{
+        const list = document.querySelector('.news-list');
+        const clones = newsItems.slice(0,2).map(n => n.cloneNode(true));
+        // Simple update for cloned content
+        clones[0].querySelector('h4').textContent = 'Alumni Success Story: Data Scientist at Global Tech Firm';
+        clones[0].querySelector('.small').textContent = 'Hear from our recent graduate, Jane Doe, on how her BAITIA thesis prepared her for a top role.';
+        clones[0].querySelector('.meta').textContent = 'Alumni • Today';
+        clones[0].querySelector('.thumb').textContent = 'Alumni';
+        clones[0].querySelector('.thumb').style.background = 'linear-gradient(135deg,#60a5fa,#3b82f6)';
+
+
+        clones[1].querySelector('h4').textContent = 'Curriculum Update: New Course in Advanced Machine Learning';
+        clones[1].querySelector('.small').textContent = 'Starting next semester, an elective focused on deep learning frameworks for business forecasting.';
+        clones[1].querySelector('.meta').textContent = 'Academics • Nov 5, 2025';
+
+        clones.forEach(c => list.appendChild(c));
+        e.target.textContent = 'Loaded 2 more...';
+        setTimeout(()=> e.target.textContent = 'View all research', 2400);
+      });
+
+      // subscribe button (toast)
+      document.getElementById('subscribeBtn').addEventListener('click', ()=>{
+        const toast = document.createElement('div');
+        toast.textContent = 'Alerts enabled for BAITIA news ✓';
+        toast.style.position = 'fixed';
+        toast.style.right = '18px';
+        toast.style.bottom = '18px';
+        toast.style.background = 'linear-gradient(90deg, #10b981, #06b6d4)';
+        toast.style.color = 'white';
+        toast.style.padding = '10px 14px';
+        toast.style.borderRadius = '10px';
+        toast.style.boxShadow = '0 10px 30px rgba(2,6,23,0.2)';
+        toast.style.zIndex = 9999;
+        document.body.appendChild(toast);
+        setTimeout(()=> toast.style.opacity = '0', 2400);
+        setTimeout(()=> toast.remove(), 3000);
+      });
+
+      // Handle main CTA buttons
+      document.getElementById('applyBtn').addEventListener('click', () => {
+         window.location.href = 'https://baitia.ncnu.edu.tw/admissions'; // Mock external link
+      });
+
+      // Scroll to sections on shortcut click
+      document.getElementById('facultyBtn').addEventListener('click', () => {
+         document.getElementById('faculty').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('curriculumBtn').addEventListener('click', () => {
+         document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('applyProcessBtn').addEventListener('click', () => {
+         window.location.href = '#admissions'; // Just jump to admissions section
+      });
+    })();
+  </script>
+</body>
+</html>
